@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kai | Web Developer</title>
+    <meta name="description" content="Portfolio of Kai — Web Developer. Explore projects, skills, and experience.">
+    <meta property="og:title" content="Kai | Portfolio">
+    <meta property="og:description" content="Web Developer.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="img/kai_circle.png" style="border-radius: 100%;">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body> 
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Loading...</div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="cert-modal">
+        <div class="modal-content" style="position:relative;">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modal-image" src="" alt="Certificate preview">
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+            <a href="#hero" style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--text-primary);text-decoration:none;">
+                <span style="color:var(--green);">&lt;</span>Kai<span style="color:var(--green);">/&gt;</span>
+            </a>
+            <div class="nav-links" style="display:flex;align-items:center;gap:32px;" id="nav-list"></div>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" style="min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px;">
+        <canvas id="particles-canvas"></canvas>
+        <div style="position:relative;z-index:1;width:100%;">
+            <div class="container">
+                <div style="max-width:800px;margin:0 auto;text-align:center;">
+                    <p style="font-size:1.1rem;color:var(--green);font-weight:500;margin-bottom:12px;letter-spacing:2px;font-family:'Poppins',sans-serif;">
+                        <i class="fas fa-code" style="margin-right:8px;"></i>WELCOME TO MY PORTFOLIO
+                    </p>
+                    <h1 class="hero-title" style="font-size:3.5rem;font-weight:800;line-height:1.2;margin-bottom:12px;color:var(--text-primary);">
+                        Hi, I'm <span class="green-gradient-text">Kai</span>
+                    </h1>
+                    <div style="height:40px;margin-bottom:16px;">
+                        <span id="typing-text" class="typing-cursor" style="font-size:1.3rem;color:var(--text-secondary);font-weight:400;"></span>
+                    </div>
+                    <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.8;max-width:680px;margin:0 auto 32px;">
+                        Passionate about technology, education, and crafting digital solutions that make a difference. 
+                        I blend technical expertise with creative teaching to empower the next generation of innovators.
+                    </p>
+                    <div class="btn-group" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                        <a href="#portfolio" class="btn-primary">
+                            <i class="fas fa-folder-open"></i> View Portfolio
+                        </a>
+                        <a href="#contact" class="btn-outline">
+                            <i class="fas fa-envelope"></i> Contact Me
+                        </a>
+                    </div>
+                    <div style="margin-top:48px;display:flex;gap:20px;justify-content:center;font-size:1.4rem;">
+                        <a href="https://www.facebook.com/imnbdyy" target="_blank" rel="noopener" style="color:var(--text-secondary);transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" style="color:var(--text-secondary);transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com" target="_blank" rel="noopener" style="color:var(--text-secondary);transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(transparent,var(--black));z-index:1;"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-padding section-hidden" style="background:var(--charcoal);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;">
+                <p style="color:var(--green);font-weight:600;font-size:0.9rem;letter-spacing:3px;font-family:'Poppins',sans-serif;">ABOUT ME</p>
+                <h2 style="font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-top:8px;">Know Me <span class="green-gradient-text">Better</span></h2>
+                <div style="width:60px;height:3px;background:var(--green);margin:16px auto 0;border-radius:2px;box-shadow:0 0 15px var(--green-glow);"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;" class="about-grid">
+                <div>
+                    <h3 style="font-size:1.5rem;font-weight:600;color:var(--text-primary);margin-bottom:16px;">Professional <span class="green-gradient-text">Summary</span></h3>
+                    <p style="color:var(--text-secondary);line-height:1.9;margin-bottom:20px;">
+                        I am an IT Graduate, IT Instructor, Web Developer, and Multimedia Creator with a deep passion for 
+                        technology and education. With years of experience in both classroom instruction and hands-on development, 
+                        I bridge the gap between theoretical knowledge and practical application. My mission is to create 
+                        innovative digital solutions while inspiring students to explore the world of technology.
+                    </p>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+                        <div style="padding:12px;background:var(--charcoal-light);border-radius:10px;border-left:3px solid var(--green);">
+                            <span style="color:var(--text-secondary);font-size:0.85rem;">Name</span>
+                            <p style="font-weight:600;color:var(--text-primary);">Kyle Magbag</p>
+                        </div>
+                        <div style="padding:12px;background:var(--charcoal-light);border-radius:10px;border-left:3px solid var(--green);">
+                            <span style="color:var(--text-secondary);font-size:0.85rem;">Role</span>
+                            <p style="font-weight:600;color:var(--text-primary);">Web Developer</p>
+                        </div>
+                        <div style="padding:12px;background:var(--charcoal-light);border-radius:10px;border-left:3px solid var(--green);">
+                            <span style="color:var(--text-secondary);font-size:0.85rem;">Location</span>
+                            <p style="font-weight:600;color:var(--text-primary);">Philippines</p>
+                        </div>
+                        <div style="padding:12px;background:var(--charcoal-light);border-radius:10px;border-left:3px solid var(--green);">
+                            <span style="color:var(--text-secondary);font-size:0.85rem;">Experience</span>
+                            <p style="font-weight:600;color:var(--text-primary);">2+ Years</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn-primary"><i class="fas fa-download"></i> Download CV</a>
+                </div>
+                <div>
+                    <h3 style="font-size:1.5rem;font-weight:600;color:var(--text-primary);margin-bottom:24px;">Education & <span class="green-gradient-text">Timeline</span></h3>
+                    <div style="position:relative;padding-left:32px;" id="timeline-container">
+                        <div style="position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--charcoal-lighter);"></div>
+                        <div id="timeline-list"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Skills progress bars -->
+            <div style="margin-top:60px;" id="skills-progress-section">
+                <h3 style="font-size:1.5rem;font-weight:600;text-align:center;color:var(--text-primary);margin-bottom:40px;">Core <span class="green-gradient-text">Skills</span></h3>
+                <div id="progress-bars-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px;margin:0 auto;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section-padding section-hidden" style="background:var(--black);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;">
+                <p style="color:var(--green);font-weight:600;font-size:0.9rem;letter-spacing:3px;font-family:'Poppins',sans-serif;">SKILLS</p>
+                <h2 style="font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-top:8px;">Technical <span class="green-gradient-text">Expertise</span></h2>
+                <div style="width:60px;height:3px;background:var(--green);margin:16px auto 0;border-radius:2px;box-shadow:0 0 15px var(--green-glow);"></div>
+            </div>
+            <div id="skills-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;"></div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section-padding section-hidden" style="background:var(--charcoal);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;">
+                <p style="color:var(--green);font-weight:600;font-size:0.9rem;letter-spacing:3px;font-family:'Poppins',sans-serif;">EXPERIENCE</p>
+                <h2 style="font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-top:8px;">My <span class="green-gradient-text">Journey</span></h2>
+                <div style="width:60px;height:3px;background:var(--green);margin:16px auto 0;border-radius:2px;box-shadow:0 0 15px var(--green-glow);"></div>
+            </div>
+            <div style="position:relative;max-width:900px;margin:0 auto;padding:20px 0;">
+                <div class="timeline-line"></div>
+                <div id="experience-list" style="position:relative;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="section-padding section-hidden" style="background:var(--black);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;">
+                <p style="color:var(--green);font-weight:600;font-size:0.9rem;letter-spacing:3px;font-family:'Poppins',sans-serif;">PORTFOLIO</p>
+                <h2 style="font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-top:8px;">Featured <span class="green-gradient-text">Projects</span></h2>
+                <div style="width:60px;height:3px;background:var(--green);margin:16px auto 0;border-radius:2px;box-shadow:0 0 15px var(--green-glow);"></div>
+            </div>
+            <div id="portfolio-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;"></div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section-padding section-hidden" style="background:var(--charcoal);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;">
+                <p style="color:var(--green);font-weight:600;font-size:0.9rem;letter-spacing:3px;font-family:'Poppins',sans-serif;">CERTIFICATIONS</p>
+                <h2 style="font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-top:8px;">Licenses & <span class="green-gradient-text">Credentials</span></h2>
+                <div style="width:60px;height:3px;background:var(--green);margin:16px auto 0;border-radius:2px;box-shadow:0 0 15px var(--green-glow);"></div>
+            </div>
+            <div id="certs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;"></div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section-padding section-hidden" style="background:var(--black);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;">
+                <p style="color:var(--green);font-weight:600;font-size:0.9rem;letter-spacing:3px;font-family:'Poppins',sans-serif;">SERVICES</p>
+                <h2 style="font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-top:8px;">What I <span class="green-gradient-text">Offer</span></h2>
+                <div style="width:60px;height:3px;background:var(--green);margin:16px auto 0;border-radius:2px;box-shadow:0 0 15px var(--green-glow);"></div>
+            </div>
+            <div id="services-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-padding section-hidden" style="background:var(--charcoal);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;">
+                <p style="color:var(--green);font-weight:600;font-size:0.9rem;letter-spacing:3px;font-family:'Poppins',sans-serif;">CONTACT</p>
+                <h2 style="font-size:2.5rem;font-weight:700;color:var(--text-primary);margin-top:8px;">Get In <span class="green-gradient-text">Touch</span></h2>
+                <div style="width:60px;height:3px;background:var(--green);margin:16px auto 0;border-radius:2px;box-shadow:0 0 15px var(--green-glow);"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;" class="contact-grid">
+                <div>
+                    <form id="contact-form" style="display:flex;flex-direction:column;gap:16px;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <input type="text" placeholder="Your Name" required style="padding:14px 18px;border-radius:12px;border:1px solid var(--glass-border);background:var(--charcoal-light);color:var(--text-primary);font-size:0.95rem;outline:none;transition:all 0.3s;" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--glass-border)'">
+                            <input type="email" placeholder="Your Email" required style="padding:14px 18px;border-radius:12px;border:1px solid var(--glass-border);background:var(--charcoal-light);color:var(--text-primary);font-size:0.95rem;outline:none;transition:all 0.3s;" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--glass-border)'">
+                        </div>
+                        <input type="text" placeholder="Subject" style="padding:14px 18px;border-radius:12px;border:1px solid var(--glass-border);background:var(--charcoal-light);color:var(--text-primary);font-size:0.95rem;outline:none;transition:all 0.3s;" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--glass-border)'">
+                        <textarea rows="5" placeholder="Your Message" required style="padding:14px 18px;border-radius:12px;border:1px solid var(--glass-border);background:var(--charcoal-light);color:var(--text-primary);font-size:0.95rem;outline:none;resize:vertical;transition:all 0.3s;" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--glass-border)'"></textarea>
+                        <button type="submit" class="btn-primary" style="align-self:flex-start;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                    <div class="glass-card" style="padding:20px;display:flex;align-items:center;gap:16px;">
+                        <div style="width:48px;height:48px;border-radius:12px;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.2rem;flex-shrink:0;"><i class="fas fa-envelope"></i></div>
+                        <div><p style="font-size:0.85rem;color:var(--text-secondary);">Email</p><p style="font-weight:600;color:var(--text-primary);">kyle.magbag@email.com</p></div>
+                    </div>
+                    <div class="glass-card" style="padding:20px;display:flex;align-items:center;gap:16px;">
+                        <div style="width:48px;height:48px;border-radius:12px;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.2rem;flex-shrink:0;"><i class="fas fa-phone"></i></div>
+                        <div><p style="font-size:0.85rem;color:var(--text-secondary);">Phone</p><p style="font-weight:600;color:var(--text-primary);">+63 912 345 6789</p></div>
+                    </div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="glass-card" style="padding:14px 20px;display:flex;align-items:center;gap:10px;color:var(--text-secondary);text-decoration:none;font-size:0.9rem;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'"><i class="fab fa-facebook" style="font-size:1.2rem;color:var(--green);"></i> Facebook</a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="glass-card" style="padding:14px 20px;display:flex;align-items:center;gap:10px;color:var(--text-secondary);text-decoration:none;font-size:0.9rem;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'"><i class="fab fa-linkedin" style="font-size:1.2rem;color:var(--green);"></i> LinkedIn</a>
+                        <a href="https://github.com" target="_blank" rel="noopener" class="glass-card" style="padding:14px 20px;display:flex;align-items:center;gap:10px;color:var(--text-secondary);text-decoration:none;font-size:0.9rem;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'"><i class="fab fa-github" style="font-size:1.2rem;color:var(--green);"></i> GitHub</a>
+                    </div>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Interactive Map — Philippines</span>
+                        <span style="font-size:0.85rem;color:var(--text-secondary);">Metro Manila Area</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background:var(--black);border-top:1px solid rgba(16,185,129,0.1);padding:40px 0 24px;">
+        <div class="container">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:32px;" class="footer-grid">
+                <div>
+                    <h4 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--text-primary);margin-bottom:12px;">
+                        <span style="color:var(--green);">&lt;</span>Kyle<span style="color:var(--green);">/&gt;</span>
+                    </h4>
+                    <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;">IT Graduate, Computer Teacher, Web Developer, and Multimedia Creator. Building digital solutions and inspiring minds.</p>
+                </div>
+                <div>
+                    <h4 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:1rem;color:var(--text-primary);margin-bottom:12px;">Quick Links</h4>
+                    <div id="footer-nav" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </div>
+                <div>
+                    <h4 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:1rem;color:var(--text-primary);margin-bottom:12px;">Follow Me</h4>
+                    <div style="display:flex;gap:14px;font-size:1.3rem;">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" style="color:var(--text-secondary);transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" style="color:var(--text-secondary);transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com" target="_blank" rel="noopener" style="color:var(--text-secondary);transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener" style="color:var(--text-secondary);transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center;padding-top:20px;border-top:1px solid rgba(255,255,255,0.05);">
+                <p style="color:var(--text-secondary);font-size:0.85rem;">
+                    &copy; <span id="year"></span> Kyle Magbag. All rights reserved. 
+                    <span style="color:var(--green);">|</span> Built with <i class="fas fa-heart" style="color:var(--green);"></i> and <i class="fas fa-coffee" style="color:var(--green);"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ─── DATA LAYER ───
+
+        const navItems = [
+            { label: "Home", href: "#hero" },
+            { label: "About", href: "#about" },
+            { label: "Skills", href: "#skills" },
+            { label: "Experience", href: "#experience" },
+            { label: "Portfolio", href: "#portfolio" },
+            { label: "Certifications", href: "#certifications" },
+            { label: "Services", href: "#services" },
+            { label: "Contact", href: "#contact" }
+        ];
+
+        const typingLines = [
+            "IT Instructor, Web Developer, and Multimedia Creator",
+            "Building innovative digital solutions",
+            "Empowering students through technology",
+            "Crafting code and creativity"
+        ];
+
+        const timelineData = [
+            { year: "2024", title: "IT Instructor", desc: "Teaching computer science and web development at high school level." },
+            { year: "2023", title: "Web Developer", desc: "Developed responsive websites and web applications for local businesses." },
+            { year: "2022", title: "BSIT Graduate", desc: "Graduated with a Bachelor's Degree in Information Technology." },
+            { year: "2021", title: "Multimedia Editor", desc: "Edited video content and created graphic designs for various clients." },
+            { year: "2020", title: "IT Support Intern", desc: "Provided technical support and maintained computer systems." }
+        ];
+
+        const coreSkills = [
+            { name: "Web Development", level: 92 },
+            { name: "Programming", level: 88 },
+            { name: "Database Management", level: 85 },
+            { name: "Multimedia Editing", level: 90 },
+            { name: "Computer Troubleshooting", level: 87 },
+            { name: "Teaching & Training", level: 93 }
+        ];
+
+        const skillCategories = [
+            {
+                title: "Programming",
+                icon: "fa-code",
+                items: ["HTML", "CSS", "JavaScript", "PHP", "Python", "Java", "C++", "MySQL"]
+            },
+            {
+                title: "Frameworks & Libraries",
+                icon: "fa-layer-group",
+                items: ["Laravel", "Flask", "Bootstrap"]
+            },
+            {
+                title: "Multimedia",
+                icon: "fa-palette",
+                items: ["Adobe Photoshop", "Filmora", "CapCut", "Canva"]
+            },
+            {
+                title: "Other",
+                icon: "fa-tools",
+                items: ["Video Editing", "Graphic Design", "Database Management", "Computer Troubleshooting", "Microsoft Office"]
+            }
+        ];
+
+        const experiences = [
+            { year: "2024 - Present", title: "Computer Teacher", company: "Senior High School", desc: "Teaching computer science, web development, and programming. Developing curriculum and mentoring students in technology projects.", icon: "fa-chalkboard-teacher" },
+            { year: "2023 - Present", title: "Web Developer", company: "Freelance", desc: "Building responsive websites, web applications, and e-commerce solutions using modern frameworks and technologies.", icon: "fa-laptop-code" },
+            { year: "2022 - 2023", title: "Multimedia Editor", company: "Creative Agency", desc: "Edited video content, created motion graphics, and designed visual assets for digital marketing campaigns.", icon: "fa-video" },
+            { year: "2021 - 2022", title: "IT Support", company: "Tech Solutions Inc.", desc: "Provided technical support, maintained IT infrastructure, and resolved hardware/software issues.", icon: "fa-headset" },
+            { year: "2020 - 2021", title: "IT Intern", company: "Digital Innovations", desc: "Assisted in system maintenance, network configuration, and software testing during internship.", icon: "fa-user-graduate" }
+        ];
+
+        const portfolioProjects = [
+            {
+                title: "E-Learning Platform",
+                tech: ["Laravel", "MySQL", "Bootstrap"],
+                desc: "A comprehensive learning management system with interactive quizzes, progress tracking, and student management.",
+                img: "https://picsum.photos/600/400?random=1",
+                live: "#",
+                github: "#",
+                caseStudy: "#"
+            },
+            {
+                title: "Portfolio CMS",
+                tech: ["Flask", "Python", "PostgreSQL"],
+                desc: "A content management system for developers to showcase their work with dynamic project galleries.",
+                img: "https://picsum.photos/600/400?random=2",
+                live: "#",
+                github: "#",
+                caseStudy: "#"
+            },
+            {
+                title: "School Management System",
+                tech: ["PHP", "MySQL", "JavaScript"],
+                desc: "Integrated system for student records, attendance tracking, grade management, and reporting.",
+                img: "https://picsum.photos/600/400?random=3",
+                live: "#",
+                github: "#",
+                caseStudy: "#"
+            },
+            {
+                title: "Video Editing Portfolio",
+                tech: ["CapCut", "Filmora", "Photoshop"],
+                desc: "A curated collection of video editing projects including promotional content and tutorials.",
+                img: "https://picsum.photos/600/400?random=4",
+                live: "#",
+                github: "#",
+                caseStudy: "#"
+            }
+        ];
+
+        const certifications = [
+            { title: "Web Development Certificate", issuer: "FreeCodeCamp", img: "https://picsum.photos/600/400?random=10" },
+            { title: "Laravel Developer", issuer: "Laracasts", img: "https://picsum.photos/600/400?random=11" },
+            { title: "Python Programming", issuer: "Coursera", img: "https://picsum.photos/600/400?random=12" },
+            { title: "Multimedia Design", issuer: "Adobe Certified", img: "https://picsum.photos/600/400?random=13" },
+            { title: "Database Management", issuer: "Oracle Academy", img: "https://picsum.photos/600/400?random=14" },
+            { title: "Teaching Certificate", issuer: "DepEd", img: "https://picsum.photos/600/400?random=15" }
+        ];
+
+        const servicesData = [
+            { icon: "fa-globe", title: "Website Development", desc: "Custom responsive websites and web applications built with modern technologies and best practices." },
+            { icon: "fa-tools", title: "Computer Troubleshooting", desc: "Diagnosis and repair of hardware and software issues for desktops, laptops, and networks." },
+            { icon: "fa-paint-brush", title: "Graphic Design", desc: "Professional graphic design services including logos, banners, social media graphics, and branding." },
+            { icon: "fa-film", title: "Video Editing", desc: "Professional video editing, motion graphics, color grading, and post-production for various formats." },
+            { icon: "fa-headset", title: "Technical Support", desc: "Remote and on-site technical support for individuals and small to medium businesses." }
+        ];
+
+        // ─── RENDER FUNCTIONS ───
+
+        function renderNav(items) {
+            return items.map(i =>
+                `<a href="${i.href}" class="nav-link" data-nav>${i.label}</a>`
+            ).join("");
+        }
+
+        function renderMobileNav(items) {
+            return items.map(i =>
+                `<a href="${i.href}" class="mobile-nav-link" style="color:var(--text-secondary);text-decoration:none;font-size:1.15rem;font-weight:500;transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'">${i.label}</a>`
+            ).join("");
+        }
+
+        function renderTimeline(items) {
+            return items.map((t, idx) =>
+                `<div style="position:relative;padding-bottom:28px;padding-left:20px;border-left:2px solid var(--charcoal-lighter);">
+                    <div style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green-glow);"></div>
+                    <span style="font-size:0.85rem;color:var(--green);font-weight:600;">${t.year}</span>
+                    <h4 style="font-size:1.05rem;font-weight:600;color:var(--text-primary);margin:4px 0;">${t.title}</h4>
+                    <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">${t.desc}</p>
+                </div>`
+            ).join("");
+        }
+
+        function renderProgressBars(items) {
+            return items.map(s =>
+                `<div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                        <span style="font-size:0.9rem;font-weight:500;color:var(--text-primary);">${s.name}</span>
+                        <span style="font-size:0.85rem;color:var(--green);font-weight:600;">${s.level}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" data-level="${s.level}" style="width:0%;"></div>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderSkillCategories(items) {
+            return items.map(cat =>
+                `<div class="glass-card" style="padding:28px 24px;cursor:default;">
+                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+                        <div style="width:44px;height:44px;border-radius:12px;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.1rem;flex-shrink:0;">
+                            <i class="fas ${cat.icon}"></i>
+                        </div>
+                        <h3 style="font-size:1.1rem;font-weight:600;color:var(--text-primary);">${cat.title}</h3>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        ${cat.items.map(skill =>
+                            `<span style="padding:6px 14px;border-radius:20px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.15);color:var(--text-secondary);font-size:0.85rem;font-weight:500;transition:all 0.3s;" onmouseover="this.style.background='rgba(16,185,129,0.25)';this.style.color='var(--green)'" onmouseout="this.style.background='rgba(16,185,129,0.1)';this.style.color='var(--text-secondary)'">${skill}</span>`
+                        ).join("")}
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderExperiences(items) {
+            return items.map((exp, idx) => {
+                const isLeft = idx % 2 === 0;
+                return `
+                <div style="position:relative;padding:20px 0;display:flex;justify-content:${isLeft ? 'flex-start' : 'flex-end'};" class="exp-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card" style="width:calc(50% - 40px);padding:24px;position:relative;margin-${isLeft ? 'right' : 'left'}:40px;">
+                        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                            <div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1rem;flex-shrink:0;">
+                                <i class="fas ${exp.icon}"></i>
+                            </div>
+                            <div>
+                                <span style="font-size:0.8rem;color:var(--green);font-weight:600;">${exp.year}</span>
+                                <h4 style="font-size:1.1rem;font-weight:600;color:var(--text-primary);">${exp.title}</h4>
+                                <p style="font-size:0.85rem;color:var(--text-secondary);">${exp.company}</p>
+                            </div>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;">${exp.desc}</p>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function renderPortfolio(items) {
+            return items.map(p =>
+                `<div class="glass-card" style="overflow:hidden;display:flex;flex-direction:column;">
+                    <div style="position:relative;overflow:hidden;border-radius:16px 16px 0 0;">
+                        <img src="${p.img}" alt="${p.title}" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block;transition:transform 0.6s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+                        <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(18,18,18,0.9));"></div>
+                    </div>
+                    <div style="padding:20px 24px 24px;flex:1;display:flex;flex-direction:column;">
+                        <h3 style="font-size:1.15rem;font-weight:600;color:var(--text-primary);margin-bottom:8px;">${p.title}</h3>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                            ${p.tech.map(t => `<span style="padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.1);color:var(--green);font-size:0.75rem;font-weight:500;">${t}</span>`).join("")}
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;flex:1;margin-bottom:16px;">${p.desc}</p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <a href="${p.live}" class="btn-primary" style="padding:10px 20px;font-size:0.85rem;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="${p.github}" class="btn-outline" style="padding:10px 20px;font-size:0.85rem;"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="${p.caseStudy}" style="padding:10px 20px;border-radius:50px;border:1px solid var(--glass-border);background:transparent;color:var(--text-secondary);font-size:0.85rem;font-weight:500;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green)'" onmouseout="this.style.borderColor='var(--glass-border)';this.style.color='var(--text-secondary)'"><i class="fas fa-book"></i> Case Study</a>
+                        </div>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderCertifications(items) {
+            return items.map(c =>
+                `<div class="glass-card" style="overflow:hidden;cursor:pointer;" data-cert="${c.img}">
+                    <img src="${c.img}" alt="${c.title}" loading="lazy" style="width:100%;height:200px;object-fit:cover;display:block;border-radius:16px 16px 0 0;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="padding:16px 20px 20px;text-align:center;">
+                        <h4 style="font-size:1rem;font-weight:600;color:var(--text-primary);">${c.title}</h4>
+                        <p style="font-size:0.85rem;color:var(--green);font-weight:500;">${c.issuer}</p>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderServices(items) {
+            return items.map(s =>
+                `<div class="glass-card" style="padding:32px 24px;text-align:center;cursor:default;">
+                    <div style="width:64px;height:64px;border-radius:16px;background:rgba(16,185,129,0.12);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.6rem;margin:0 auto 16px;transition:all 0.4s;" onmouseover="this.style.background='rgba(16,185,129,0.25)';this.style.transform='scale(1.1)'" onmouseout="this.style.background='rgba(16,185,129,0.12)';this.style.transform='scale(1)'">
+                        <i class="fas ${s.icon}"></i>
+                    </div>
+                    <h3 style="font-size:1.2rem;font-weight:600;color:var(--text-primary);margin-bottom:10px;">${s.title}</h3>
+                    <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;">${s.desc}</p>
+                </div>`
+            ).join("");
+        }
+
+        function renderFooterNav(items) {
+            return items.map(i =>
+                `<a href="${i.href}" style="color:var(--text-secondary);text-decoration:none;font-size:0.9rem;transition:all 0.3s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text-secondary)'">${i.label}</a>`
+            ).join("");
+        }
+
+        // ─── MOUNT ───
+
+        document.getElementById("nav-list").innerHTML = renderNav(navItems);
+        document.getElementById("mobile-menu").innerHTML = renderMobileNav(navItems);
+        document.getElementById("timeline-list").innerHTML = renderTimeline(timelineData);
+        document.getElementById("progress-bars-grid").innerHTML = renderProgressBars(coreSkills);
+        document.getElementById("skills-grid").innerHTML = renderSkillCategories(skillCategories);
+        document.getElementById("experience-list").innerHTML = renderExperiences(experiences);
+        document.getElementById("portfolio-grid").innerHTML = renderPortfolio(portfolioProjects);
+        document.getElementById("certs-grid").innerHTML = renderCertifications(certifications);
+        document.getElementById("services-grid").innerHTML = renderServices(servicesData);
+        document.getElementById("footer-nav").innerHTML = renderFooterNav(navItems);
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // ─── TYPING ANIMATION ───
+
+        (function typingEffect() {
+            const el = document.getElementById("typing-text");
+            let lineIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let speed = 60;
+
+            function type() {
+                const currentLine = typingLines[lineIndex];
+                if (!isDeleting) {
+                    el.textContent = currentLine.substring(0, charIndex + 1);
+                    charIndex++;
+                    if (charIndex === currentLine.length) {
+                        isDeleting = true;
+                        speed = 40;
+                        setTimeout(type, 2000);
+                        return;
+                    }
+                    speed = 60;
+                } else {
+                    el.textContent = currentLine.substring(0, charIndex - 1);
+                    charIndex--;
+                    if (charIndex === 0) {
+                        isDeleting = false;
+                        lineIndex = (lineIndex + 1) % typingLines.length;
+                        speed = 80;
+                        setTimeout(type, 400);
+                        return;
+                    }
+                    speed = 30;
+                }
+                setTimeout(type, speed);
+            }
+            type();
+        })();
+
+        // ─── PARTICLES ───
+
+        (function initParticles() {
+            const canvas = document.getElementById("particles-canvas");
+            const ctx = canvas.getContext("2d");
+            let particles = [];
+            let w, h;
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                w = canvas.width = rect.width;
+                h = canvas.height = rect.height;
+            }
+            resize();
+            window.addEventListener("resize", resize);
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.opacity = Math.random() * 0.5 + 0.15;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > w) this.speedX *= -1;
+                    if (this.y < 0 || this.y > h) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(16,185,129,${this.opacity})`;
+                    ctx.fill();
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = "rgba(16,185,129,0.3)";
+                }
+            }
+
+            const count = Math.min(80, Math.floor((w * h) / 12000));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+
+            let mouseX = -1000, mouseY = -1000;
+            canvas.addEventListener("mousemove", e => {
+                const rect = canvas.getBoundingClientRect();
+                mouseX = e.clientX - rect.left;
+                mouseY = e.clientY - rect.top;
+            });
+            canvas.addEventListener("mouseleave", () => { mouseX = -1000; mouseY = -1000; });
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.shadowBlur = 0;
+                for (const p of particles) {
+                    p.update();
+                    p.draw();
+                }
+                // Connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            const alpha = (1 - dist / 120) * 0.2;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(16,185,129,${alpha})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                // Mouse connection
+                for (const p of particles) {
+                    const dx = p.x - mouseX;
+                    const dy = p.y - mouseY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        const alpha = (1 - dist / 150) * 0.35;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouseX, mouseY);
+                        ctx.strokeStyle = `rgba(16,185,129,${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ─── SCROLL PROGRESS ───
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById("scroll-progress").style.width = progress + "%";
+        });
+
+        // ─── NAVBAR SCROLL ───
+
+        window.addEventListener("scroll", () => {
+            const navbar = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+
+        // ─── BACK TO TOP ───
+
+        window.addEventListener("scroll", () => {
+            const btn = document.getElementById("back-to-top");
+            if (window.scrollY > 400) {
+                btn.classList.add("show");
+            } else {
+                btn.classList.remove("show");
+            }
+        });
+        document.getElementById("back-to-top").addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // ─── HAMBURGER ───
+
+        const hamburger = document.getElementById("hamburger-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            mobileMenu.classList.toggle("open");
+        });
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                hamburger.classList.remove("active");
+                mobileMenu.classList.remove("open");
+            });
+        });
+
+        // ─── EVENT DELEGATION ───
+
+        document.addEventListener("click", function(e) {
+            // Smooth scroll for nav links
+            const link = e.target.closest("a[href^='#']");
+            if (link) {
+                const target = document.querySelector(link.getAttribute("href"));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+            // Certification modal
+            const certCard = e.target.closest("[data-cert]");
+            if (certCard) {
+                const imgSrc = certCard.dataset.cert;
+                document.getElementById("modal-image").src = imgSrc;
+                document.getElementById("cert-modal").classList.add("active");
+            }
+            // Modal close
+            if (e.target.closest("#modal-close-btn") || e.target.closest(".modal-overlay") && !e.target.closest(".modal-content")) {
+                document.getElementById("cert-modal").classList.remove("active");
+            }
+        });
+
+        // ─── SECTION OBSERVER ───
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("section-visible");
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        document.querySelectorAll(".section-hidden").forEach(el => sectionObserver.observe(el));
+
+        // ─── SKILL BARS OBSERVER ───
+
+        const barObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fills = entry.target.querySelectorAll(".skill-bar-fill");
+                    fills.forEach(fill => {
+                        const level = fill.dataset.level;
+                        setTimeout(() => {
+                            fill.style.width = level + "%";
+                        }, 200);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        const skillsSection = document.getElementById("skills-progress-section");
+        if (skillsSection) barObserver.observe(skillsSection);
+
+        // ─── CONTACT FORM ───
+
+        document.getElementById("contact-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const btn = this.querySelector("button[type='submit']");
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                btn.style.background = '#059669';
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.disabled = false;
+                    btn.style.background = '';
+                    this.reset();
+                }, 2500);
+            }, 1500);
+        });
+
+        // ─── LOADER ───
+
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("loader").classList.add("hidden");
+            }, 800);
+        });
+
+        // ─── ACTIVE NAV LINK ───
+
+        window.addEventListener("scroll", () => {
+            const sections = document.querySelectorAll("section[id]");
+            const navLinks = document.querySelectorAll(".nav-link");
+            let current = "";
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                const bottom = top + section.offsetHeight;
+                if (window.scrollY >= top && window.scrollY < bottom) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === "#" + current) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // ─── RESPONSIVE TIMELINE FIX ───
+
+        function adjustTimeline() {
+            const isMobile = window.innerWidth <= 1024;
+            const items = document.querySelectorAll(".exp-item");
+            items.forEach((item, idx) => {
+                const dot = item.querySelector(".timeline-dot");
+                const card = item.querySelector(".glass-card");
+                if (isMobile) {
+                    item.style.justifyContent = "flex-start";
+                    card.style.marginLeft = "40px";
+                    card.style.marginRight = "0";
+                    card.style.width = "calc(100% - 40px)";
+                } else {
+                    const isLeft = idx % 2 === 0;
+                    item.style.justifyContent = isLeft ? "flex-start" : "flex-end";
+                    card.style.marginLeft = isLeft ? "40px" : "0";
+                    card.style.marginRight = isLeft ? "0" : "40px";
+                    card.style.width = "calc(50% - 40px)";
+                }
+            });
+        }
+        adjustTimeline();
+        window.addEventListener("resize", adjustTimeline);
+
+        // ─── KEYBOARD: ESC to close modal ───
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                document.getElementById("cert-modal").classList.remove("active");
+            }
+        });
+
+        console.log("%c🧑‍💻 Kyle Magbag Portfolio", "color:#10b981;font-size:1.5rem;font-weight:bold;");
+        console.log("%cBuilt with ❤️ and ☕", "color:#a0a0a0;font-size:0.9rem;");
+    </script>
+</body>
+</html>
